@@ -9,18 +9,18 @@ import FilterForm from "./_components/FilterForm";
 import PropertyCarousel from "./_components/PropertyCarousel";
 
 
-const fetchPropertyData = cache(async () => {
-  try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/properties`, {
-      next: { revalidate: 60 },
-    });
-    const result = await response.json();
-    return result.data.properties;
-  } catch (error) {
-    console.error("Error fetching properties:", error);
-    return [];
-  }
-});
+// const fetchPropertyData = cache(async () => {
+//   try {
+//     const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/properties`, {
+//       next: { revalidate: 60 },
+//     });
+//     const result = await response.json();
+//     return result.data.properties;
+//   } catch (error) {
+//     console.error("Error fetching properties:", error);
+//     return [];
+//   }
+// });
 
 const FilterPage = async () => {
   const searchParams = {
@@ -36,33 +36,69 @@ const FilterPage = async () => {
   const selectedAmenities = params?.amenities?.split(",") || [];
   const selectedRatings = params?.ratings?.split(",").map(Number) || [];
 
-  const properties = await fetchPropertyData();
+//   const properties = await fetchPropertyData();
 
-  const filteredProperties = properties.filter((prop: {
-    title: string;
-    amenities: any[];
-    ratings: number;
-  }) => {
-    const matchesTitle = title ? prop.title.toLowerCase().includes(title) : true;
-    const matchesAmenities = selectedAmenities.length === 0 || selectedAmenities.every((aid) =>
-      prop.amenities?.some((a) => a.amenityID === aid)
-    );
-    const matchesRatings = selectedRatings.length === 0 || selectedRatings.includes(prop.ratings || 0);
-    return matchesTitle && matchesAmenities && matchesRatings;
-  });
+//   const filteredProperties = properties.filter((prop: {
+//     title: string;
+//     amenities: any[];
+//     ratings: number;
+//   }) => {
+//     const matchesTitle = title ? prop.title.toLowerCase().includes(title) : true;
+//     const matchesAmenities = selectedAmenities.length === 0 || selectedAmenities.every((aid) =>
+//       prop.amenities?.some((a) => a.amenityID === aid)
+//     );
+//     const matchesRatings = selectedRatings.length === 0 || selectedRatings.includes(prop.ratings || 0);
+//     return matchesTitle && matchesAmenities && matchesRatings;
+//   });
 
 
-  const propertyWithImages = await Promise.all(
-  filteredProperties.map(async (property: { images: { imageFileURL: any; }[]; }) => {
-    const imageUrls = (property.images || [])
-      .map((img) => img.imageFileURL)
-      .slice(0, 5);
-    return { 
-      ...property, 
-      imageUrls: imageUrls.length > 0 ? imageUrls : ["/bg1.jpg"] 
-    };
-  })
-);
+//   const propertyWithImages = await Promise.all(
+//   filteredProperties.map(async (property: { images: { imageFileURL: any; }[]; }) => {
+//     const imageUrls = (property.images || [])
+//       .map((img) => img.imageFileURL)
+//       .slice(0, 5);
+//     return { 
+//       ...property, 
+//       imageUrls: imageUrls.length > 0 ? imageUrls : ["/bg1.jpg"] 
+//     };
+//   })
+// );
+
+const data = [
+    {
+        id: "1",
+        images: ['/bg1.jpg', '/bg2.jpg', '/bg4.jpg'],
+        title: 'Aurora Luxe Villa',
+        location: 'Lekki Phase 1, Lagos, Nigeria.',
+        price: '₦120,000',
+        ratings: '8.56'
+      },
+      {
+        id: "2",
+        images: ['/bg3.jpg', '/bg1.jpg', '/bg4.jpg'],
+        title: 'Emerland Villa',
+        location: 'Lekki Phase 1, Lagos, Nigeria.',
+        price: '₦120,000',
+        ratings: '7.14'
+    },
+    {
+        id: "3",
+        images: ['/bg3.jpg'],
+        title: 'The Thomas Property',
+        location: 'Lekki Phase 1, Lagos, Nigeria.',
+        price: '₦110,000',
+        ratings: '5.06'
+    },
+    {
+        id: "4",
+        images:['/bg4.jpg', '/bg2.jpg', '/bg4.jpg'],
+        title: 'CBC Building, Pennisulla',
+        location: 'Lekki Phase 1, Lagos, Nigeria.',
+        price: '₦250,000',
+        ratings: '6.09'
+    },
+
+]
 
 
   return (
@@ -108,7 +144,7 @@ const FilterPage = async () => {
           </Link>
         </div>
 
-        <PropertyCarousel propertyWithImages={propertyWithImages} />
+        <PropertyCarousel propertyWithImages={data} />
       </div>
     </section>
   );

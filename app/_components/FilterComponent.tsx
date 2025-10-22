@@ -23,33 +23,33 @@ const FilterComponent = () => {
   const [maxPrice, setMaxPrice] = useState(2000000);
 
   // Parse query params into state
-  useEffect(() => {
-    const current = qs.parse(searchParams.toString(), { arrayFormat: "comma" });
+  // useEffect(() => {
+  //   const current = qs.parse(searchParams.toString(), { arrayFormat: "comma" });
 
-    const amenitiesFromQuery = Array.isArray(current.amenities)
-      ? current.amenities
-      : current.amenities
-      ? [current.amenities]
-      : [];
+  //   const amenitiesFromQuery = Array.isArray(current.amenities)
+  //     ? current.amenities
+  //     : current.amenities
+  //     ? [current.amenities]
+  //     : [];
 
-    setSelectedAmenities(
-      amenitiesFromQuery.filter((a): a is string => typeof a === "string")
-    );
+  //   setSelectedAmenities(
+  //     amenitiesFromQuery.filter((a): a is string => typeof a === "string")
+  //   );
 
-    setSelectedRatings(
-      Array.isArray(current.ratings)
-        ? current.ratings.map((r) => parseInt(r as string, 10))
-        : current.ratings
-        ? [parseInt(current.ratings as string, 10)]
-        : []
-    );
+  //   setSelectedRatings(
+  //     Array.isArray(current.ratings)
+  //       ? current.ratings.map((r) => parseInt(r as string, 10))
+  //       : current.ratings
+  //       ? [parseInt(current.ratings as string, 10)]
+  //       : []
+  //   );
 
-    setSearchTitle((current.title as string) || "");
+  //   setSearchTitle((current.title as string) || "");
 
-    // Initialize prices from query if present
-    if (current.minPrice) setMinPrice(Number(current.minPrice));
-    if (current.maxPrice) setMaxPrice(Number(current.maxPrice));
-  }, [searchParams]);
+  //   // Initialize prices from query if present
+  //   if (current.minPrice) setMinPrice(Number(current.minPrice));
+  //   if (current.maxPrice) setMaxPrice(Number(current.maxPrice));
+  // }, [searchParams]);
 
   // Fetch amenities
   useEffect(() => {
@@ -81,15 +81,15 @@ const FilterComponent = () => {
   };
 
   // Watch filters
-  useEffect(() => {
-    updateFilters({
-      amenities: selectedAmenities,
-      ratings: selectedRatings,
-      title: searchTitle,
-      minPrice,
-      maxPrice,
-    });
-  }, [selectedAmenities, selectedRatings, searchTitle, minPrice, maxPrice]);
+  // useEffect(() => {
+  //   updateFilters({
+  //     amenities: selectedAmenities,
+  //     ratings: selectedRatings,
+  //     title: searchTitle,
+  //     minPrice,
+  //     maxPrice,
+  //   });
+  // }, [selectedAmenities, selectedRatings, searchTitle, minPrice, maxPrice]);
 
   // ---- handlers ----
   const toggleAmenity = (id: string) => {

@@ -14,10 +14,10 @@ export default function PropertyCarousel({ propertyWithImages }: { propertyWithI
       {propertyWithImages.length >= 1 ? (
         <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4">
           {propertyWithImages.map((item: any, index: number) => {
-            const images: string[] = (item.imageUrls?.length ? item.imageUrls : ["/bg1.jpg"]).slice(0, 5);
+            const images: string[] = (item.images.length ? item.images : ["/bg1.jpg"]).slice(0, 5);
 
             return (
-              <SwiperSlide key={item.uuid} className="rounded-4xl">
+              <SwiperSlide key={index} className="rounded-4xl">
                 <div className=" rounded-4xl bg-white flex flex-col">
                   <div className="relative">
                     <div className="absolute right-3 top-3 z-20">
@@ -26,14 +26,14 @@ export default function PropertyCarousel({ propertyWithImages }: { propertyWithI
 
                     <Swiper
                       modules={[Pagination, Autoplay]}
-                      slidesPerView={1}
-                      loop
+                      // slidesPerView={1}
+                      // loop
                       autoplay={{ delay: 2500, disableOnInteraction: false }}
                       pagination={{ clickable: true }}
                       className="h-60 w-full"
                     >
                       {images.map((url, idx) => (
-                        <SwiperSlide key={`${item.uuid}-${idx}`}>
+                        <SwiperSlide key={`-${idx}`}>
                           <Image
                             src={url}
                             alt={`${item.title || "Property"} image ${idx + 1}`}
@@ -47,7 +47,7 @@ export default function PropertyCarousel({ propertyWithImages }: { propertyWithI
                     </Swiper>
                   </div>
 
-                  <Link href={`/property/${item.uuid}`} className="p-4">
+                  <Link href={`/property/${item.id}`} className="p-4">
                     <div className="flex justify-between gap-1 items-center">
                       <h3 className="text-lg font-semibold">{item.title}</h3>
                       <div className="flex gap-1 items-center">
@@ -60,9 +60,9 @@ export default function PropertyCarousel({ propertyWithImages }: { propertyWithI
                       </div>
                     </div>
                     <div className="flex justify-between gap-1 items-center mt-1">
-                      <h4 className="font-lato text-sm">{item.address}</h4>
+                      <h4 className="font-lato text-sm">{item.location}</h4>
                       <div>
-                        <span className="font-semibold">{item.cost.toLocaleString()}</span>
+                        <span className="font-semibold">{item.price.toLocaleString()}</span>
                         <span className="font-lato text-sm">/night</span>
                       </div>
                     </div>

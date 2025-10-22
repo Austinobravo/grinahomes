@@ -14,34 +14,34 @@ const WishlistForm = ({ property }: {property: any}) => {
   const router = useRouter()
 
   // Fetch wishlist data when mounted
-  useEffect(() => {
-    const fetchWishlist = async () => {
-      try {
-        const res = await fetch(`/api/wishlists`, {
-          credentials: "include",
-          next: { revalidate: 0 },
-        })
-        const data = await res.json()
-        const wishlistArray = data ?? []
-        const found = wishlistArray?.find(
-          (item: any) => item.propertyID === property.uuid
-        )
-        setIsInWishlist(Boolean(found))
-      } catch (err) {
-        console.error("Error fetching wishlist", err)
-      }
-    }
-    fetchWishlist()
-  }, [property.uuid])
+  // useEffect(() => {
+  //   const fetchWishlist = async () => {
+  //     try {
+  //       const res = await fetch(`/api/wishlists`, {
+  //         credentials: "include",
+  //         next: { revalidate: 0 },
+  //       })
+  //       const data = await res.json()
+  //       const wishlistArray = data ?? []
+  //       const found = wishlistArray?.find(
+  //         (item: any) => item.propertyID === property.uuid
+  //       )
+  //       setIsInWishlist(Boolean(found))
+  //     } catch (err) {
+  //       console.error("Error fetching wishlist", err)
+  //     }
+  //   }
+  //   fetchWishlist()
+  // }, [property.uuid])
 
   // Toggle wishlist
 const handleToggleWishlist = async () => {
   setLoading(true)
   try {
-    await axios.post(
-      `/api/wishlists`,
-      { propertyID: property.uuid },
-    )
+    // await axios.post(
+    //   `/api/wishlists`,
+    //   { propertyID: property.uuid },
+    // )
     setIsInWishlist((prev) => !prev)
     router.refresh()
   } catch (err) {
